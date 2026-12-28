@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Échecs d'Ivoire</title>
+<meta name="claude:search" content="Jeu d'échecs complet en 3D et en français : pièces Staunton en ivoire sur une table en bois rouge vernie. On joue contre l'ordinateur (six niveaux) ou à deux, avec pendule, indices, retour en arrière, liste des coups et relecture de la partie. Chess game, Schach, ajedrez.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#160807">
+<meta name="description" content="Pièces en ivoire, table en bois rouge : un vrai jeu d'échecs en 3D, sans connexion.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/icone-192.png">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="intro">
+<div id="scene"></div>
+
+<header id="titre">
+  <h1>Échecs d'Ivoire</h1>
+  <div class="choix">
+    <button id="btnReprendre" class="fort" hidden>Reprendre la partie</button>
+    <button id="btnJouer" class="fort">Nouvelle partie</button>
+  </div>
+  <p id="version"></p>
+</header>
+
+<main id="jeu">
+  <section class="joueur" id="jHaut"><span class="pion"></span><div><b class="nom"></b><span class="pris"></span></div><time class="pendule" hidden></time></section>
+  <p id="message" role="status" aria-live="polite"></p>
+  <section class="joueur" id="jBas"><span class="pion"></span><div><b class="nom"></b><span class="pris"></span></div><time class="pendule" hidden></time></section>
+  <section id="feuille" aria-label="Coups de la partie">
+    <div class="tete"><h2 id="ouverture">Coups</h2><button id="fermeCoups" class="rond" aria-label="Fermer la liste des coups"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <ol id="coups"></ol>
+    <form id="saisie"><label for="champ">Jouer un coup au clavier</label><div><input id="champ" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Cf3 ou e2e4"><button type="button" class="doux" id="jouerSaisie">Jouer</button></div></form>
+    <button id="copier" class="lien">Copier la partie (PGN)</button>
+  </section>
+  <nav id="outils">
+    <button id="menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+    <button id="annuler"><svg viewBox="0 0 24 24"><path d="M8 5L4 9l4 4M4 9h10a5.500 5.500 0 0 1 0 11H8"/></svg>Annuler</button>
+    <button id="indice"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8.500 15a6 6 0 1 1 7 0v1h-7z"/></svg>Indice</button>
+    <button id="vue"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/></svg>Vue</button>
+    <button id="liste"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.1M4 12h.1M4 18h.1"/></svg>Coups</button>
+  </nav>
+</main>
+
+<dialog id="dNouvelle" aria-labelledby="tNouvelle">
+  <form id="fNouvelle">
+    <h2 id="tNouvelle">Nouvelle partie</h2>
+    <fieldset><legend>Adversaire</legend><div class="seg"><label><input type="radio" name="mode" value="ia" checked><span>Ordinateur</span></label><label><input type="radio" name="mode" value="deux"><span>À deux</span></label></div></fieldset>
+    <fieldset class="ia"><legend>Niveau</legend><div class="seg trois" id="niveaux"></div></fieldset>
+    <fieldset class="ia"><legend>Tes pièces</legend><div class="seg"><label><input type="radio" name="camp" value="0" checked><span>Ivoire clair</span></label><label><input type="radio" name="camp" value="h"><span>Au hasard</span></label><label><input type="radio" name="camp" value="1"><span>Ivoire fumé</span></label></div></fieldset>
+    <fieldset><legend>Pendule</legend><div class="seg"><label><input type="radio" name="pendule" value="" checked><span>Sans</span></label><label><input type="radio" name="pendule" value="3+2"><span>3 + 2</span></label><label><input type="radio" name="pendule" value="10+0"><span>10 min</span></label><label><input type="radio" name="pendule" value="30+0"><span>30 min</span></label></div></fieldset>
+    <button type="button" class="fort" id="commencer">Commencer</button>
+    <button type="button" class="lien" data-ferme>Fermer</button>
+  </form>
+</dialog>
+
+<dialog id="dMenu" aria-labelledby="tMenu">
+  <h2 id="tMenu">Menu</h2>
+  <button class="fort" id="mNouvelle">Nouvelle partie</button>
+  <button class="doux" id="mAbandon">Abandonner</button>
+  <button class="doux" id="mAccueil">Accueil</button>
+  <div class="reglages">
+    <label><input type="checkbox" id="oCoups">Montrer les coups possibles</label>
+    <label><input type="checkbox" id="oSons">Sons</label>
+    <label><input type="checkbox" id="oRetourne">À deux, tourner le plateau à chaque coup</label>
+    <label><input type="checkbox" id="oLeger">Image allégée, pour un appareil lent</label>
+  </div>
+  <p id="stats"></p>
+  <button class="lien" data-ferme>Retour au jeu</button>
+</dialog>
+
+<dialog id="dPromo" aria-labelledby="tPromo"><h2 id="tPromo">Promotion du pion</h2><div id="promo"></div></dialog>
+
+<dialog id="dFin" aria-labelledby="tFin">
+  <div id="finPiece" aria-hidden="true"></div><h2 id="tFin"></h2><p id="finTexte"></p>
+  <button class="fort" id="finRejouer">Rejouer</button>
+  <button class="doux" id="finRevoir">Revoir la partie</button>
+  <button class="lien" id="finAccueil">Accueil</button>
+</dialog>
+
+<script src="js/three.min.js"></script>
+<script src="js/formes.js"></script>
+<script src="js/moteur.js"></script>
+<script src="js/ouvertures.js"></script>
+<script src="js/vue3d.js"></script>
+<script src="js/jeu.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Les Chats Malins</title>
+<meta name="claude:search" content="Jeu de logique en français : placer un chat par région de couleur, par ligne et par colonne, sans que deux chats se touchent. Cinq niveaux de 6×6 à 10×10, mode évolutif sans fin, indices expliqués, chronomètre et score. Plateau de coussins pastel en 3D, chats animés au corps entier. Même famille que Queens ou Star Battle.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FCF0B9">
+<meta name="description" content="Un jeu de logique plein de chats, jouable hors connexion.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Chats Malins">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/icone-192.png">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="accueil">
+  <header class="affiche">
+    <h1>Les Chats Malins</h1>
+    <img src="icones/accueil.jpg" width="1200" height="800" alt="Des chats en 3D installés sur des coussins de couleur">
+  </header>
+  <div class="etagere">
+    <button id="evo" class="evo">
+      <span class="tailles" aria-hidden="true"></span>
+      <span class="txt"><b>Grille évolutive</b><small id="evoInfo"></small></span>
+    </button>
+    <div class="titre"><h2>Niveaux</h2><span id="total"></span></div>
+    <div id="niveaux"></div>
+    <div class="pied">
+      <button id="btnRegles" class="lien">Règles du jeu</button>
+      <button id="btnInstaller" class="lien" hidden>Installer l'appli</button>
+      <span id="version"></span>
+    </div>
+  </div>
+</main>
+
+<main id="jeu" hidden>
+  <header class="barre">
+    <button id="retour" class="rond" aria-label="Retour aux niveaux"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h1 id="nomNiveau"></h1>
+    <button id="aideJeu" class="rond" aria-label="Règles du jeu"><svg viewBox="0 0 24 24"><path d="M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.200-1.500 2.400M12 17.500v.1"/></svg></button>
+  </header>
+  <div class="scene">
+    <div class="compteurs">
+      <div><b id="cChats"></b><span>chats</span></div>
+      <div><b id="cRegions"></b><span>régions</span></div>
+      <div><b id="cTemps"></b><span>temps</span></div>
+      <div><b id="cScore"></b><span>score</span></div>
+    </div>
+    <div class="plateau" id="plateau"><div id="grille" role="group" aria-label="Grille de jeu"></div></div>
+    <div class="panneau">
+      <ul class="regles" id="regles">
+        <li data-r="region">1 par couleur</li>
+        <li data-r="ligne">1 par ligne et colonne</li>
+        <li data-r="contact">Sans se toucher</li>
+      </ul>
+      <p id="message" role="status" aria-live="polite"></p>
+      <div class="mode" role="group" aria-label="Ce que pose un toucher">
+        <button id="mChat" aria-pressed="true"><span id="mChatIcone"></span>Chat</button>
+        <button id="mCroix" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>Croix</button>
+      </div>
+      <div class="actions">
+        <button id="annuler"><svg viewBox="0 0 24 24"><path d="M8 5L4 9l4 4M4 9h10a5.500 5.500 0 0 1 0 11H8"/></svg>Annuler</button>
+        <button id="recommencer"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2-5M19 3v5h-5"/></svg>Recom&shy;mencer</button>
+        <button id="indice"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8.500 15a6 6 0 1 1 7 0v1h-7z"/></svg>Indice</button>
+        <button id="verifier"><svg viewBox="0 0 24 24"><path d="M4 12.500l5 5L20 6.500"/></svg>Vérifier</button>
+      </div>
+      <div class="options">
+        <label id="l3d"><input type="checkbox" id="o3d">Vue en 3D</label>
+        <label><input type="checkbox" id="oGriser">Griser les cases exclues</label>
+        <label><input type="checkbox" id="oContours">Contours des régions</label>
+      </div>
+    </div>
+  </div>
+</main>
+
+<dialog id="dRegles" aria-labelledby="tRegles">
+  <h2 id="tRegles">Où dorment les chats ?</h2>
+  <div id="exemple" aria-hidden="true"></div>
+  <ol>
+    <li>Un seul chat par région de couleur.</li>
+    <li>Un seul chat par ligne et par colonne.</li>
+    <li>Deux chats ne se touchent jamais, même en diagonale.</li>
+  </ol>
+  <p>Touche une case pour poser un chat, touche-la encore pour le retirer. Un appui long pose une croix sur une case que tu exclus. En 3D, glisse sur le côté pour tourner le plateau.</p>
+  <button class="fort" data-ferme>Compris</button>
+</dialog>
+
+<dialog id="dRecom" aria-labelledby="tRecom">
+  <h2 id="tRecom">Recommencer cette grille ?</h2>
+  <p>Les chats, les croix et le chronomètre repartent de zéro.</p>
+  <button class="fort" id="ouiRecom">Recommencer</button>
+  <button class="doux" data-ferme>Continuer la partie</button>
+</dialog>
+
+<dialog id="dGagne" aria-labelledby="tGagne">
+  <div id="gChat" aria-hidden="true"></div>
+  <h2 id="tGagne"></h2>
+  <ul id="gEtoiles"></ul>
+  <p id="gScore"></p>
+  <button class="fort" id="gSuite"></button>
+  <button class="doux" id="gAutre">Autre grille</button>
+  <button class="doux" id="gRejouer">Rejouer celle-ci</button>
+  <button class="lien" id="gMenu">Tous les niveaux</button>
+</dialog>
+
+<div id="attente" hidden><div></div><p>Les chats s'installent…</p></div>
+<div id="fete" aria-hidden="true"></div>
+
+<script src="js/moteur.js"></script>
+<script src="js/niveaux.js"></script>
+<script src="js/three.min.js"></script>
+<script src="js/formes.js"></script>
+<script src="js/vue3d.js"></script>
+<script src="js/jeu.js"></script>
+</body>
+</html>
